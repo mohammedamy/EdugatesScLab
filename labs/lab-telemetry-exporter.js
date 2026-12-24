@@ -54,7 +54,7 @@ export function exportLabDataCsv({ title, labId, parameters = {}, headers = [], 
   const metaRows = [
     `"Edugates-ClipSAT Science Labs - Telemetry Export"`,
     `"Laboratory Suite","${title || "Virtual STEM Laboratory"}"`,
-    `"Curriculum","Inspire Science (NGSS Aligned)"`,
+    `"Curriculum","Inspire Science"`,
     `"Export Timestamp","${new Date().toLocaleString()}"`,
     `"Apparatus Configuration"`
   ];
