@@ -12,7 +12,12 @@ import { getLessonInteractiveSpec } from "./data/lesson-interactive-specs.js";
 import { SoundFX } from "./utils/audio-synth.js";
 import { showToast, copyShareLink } from "./utils/toast.js";
 import { renderLabSafetyDashboard } from "./components/lab-safety-dashboard.js";
-import { renderExperimentExplorer, EXPERIMENT_CATALOG } from "./components/experiment-card.js";
+import { renderExperimentExplorer } from "./components/experiment-card.js";
+import { VIRTUAL_LABS_REGISTRY, LAB_SUBJECT_CONFIG, getClassifiedVirtualLabs, registerVirtualLab } from "./data/lab-registry.js";
+import { getCurriculumMetrics } from "./data/curriculum-metrics.js";
+
+// Keep the public app exports for callers of the original registry API.
+export { VIRTUAL_LABS_REGISTRY, LAB_SUBJECT_CONFIG, getClassifiedVirtualLabs, registerVirtualLab } from "./data/lab-registry.js";
 
 // Theme-Color Meta Tag Synchronizer
 export function syncThemeColor(theme) {
@@ -82,8 +87,8 @@ export const NAV_SUBJECTS = [
   {
     id: "chem",
     name: "Chemistry",
-    badge: "23",
-    tagline: "23 Modules • Inspire Chemistry",
+    badge: `${getCurriculumMetrics("chem").modules}`,
+    tagline: `${getCurriculumMetrics("chem").modules} Modules • Inspire Chemistry`,
     icon: icons.chemistry,
     themeClass: "tab-chem",
     color: "#06b6d4"
@@ -91,8 +96,8 @@ export const NAV_SUBJECTS = [
   {
     id: "bio",
     name: "Biology",
-    badge: "27",
-    tagline: "27 Modules • Inspire Biology",
+    badge: `${getCurriculumMetrics("bio").modules}`,
+    tagline: `${getCurriculumMetrics("bio").modules} Modules • Inspire Biology`,
     icon: icons.biology,
     themeClass: "tab-bio",
     color: "#10b981"
@@ -100,8 +105,8 @@ export const NAV_SUBJECTS = [
   {
     id: "phys",
     name: "Physics",
-    badge: "24",
-    tagline: "24 Modules • Inspire Physics",
+    badge: `${getCurriculumMetrics("phys").modules}`,
+    tagline: `${getCurriculumMetrics("phys").modules} Modules • Inspire Physics`,
     icon: icons.physics,
     themeClass: "tab-phys",
     color: "#6366f1"
@@ -109,8 +114,8 @@ export const NAV_SUBJECTS = [
   {
     id: "labs",
     name: "Virtual Labs",
-    badge: "50 Labs",
-    tagline: "50 Interactive STEM Workbenches",
+    get badge() { return `${VIRTUAL_LABS_REGISTRY.length} Labs`; },
+    get tagline() { return `${VIRTUAL_LABS_REGISTRY.length} Interactive STEM Workbenches`; },
     icon: icons.microscope,
     themeClass: "tab-labs",
     color: "#38bdf8"
@@ -223,7 +228,10 @@ function bootApp() {
     }
 
     // Initialize Touch Screen 2-Finger Pinch-to-Zoom & Whole-Screen Scaling Engine
-    import("./utils/touch-zoom.js").then(m => m.initTouchZoom()).catch(err => {
+    import("./utils/touch-zoom.js").then(m => {
+      m.initTouchZoom();
+      m.setZoomHudAllowed(AppState.currentTab === "labs");
+    }).catch(err => {
       console.warn("Touch zoom init warning:", err);
     });
   } catch (bootErr) {
@@ -887,9 +895,9 @@ function renderAppShell() {
               Next-generation interactive STEM laboratory environments covering Inspire Chemistry, Biology, and Physics curricula for Smartboards, PCs, Tablets, and Mobiles.
             </p>
             <div class="footer-compliance-badges">
-              <span class="badge">NGSS Aligned</span>
+              <span class="badge">Inquiry Activities</span>
               <span class="badge">ANSI Z87.1 Safety</span>
-              <span class="badge">OSHA 1910.1450</span>
+              <span class="badge">Lab Safety References</span>
               <span class="badge">WCAG 2.1 AA</span>
               <span class="badge">60 FPS Hardware Turbo</span>
             </div>
@@ -898,10 +906,10 @@ function renderAppShell() {
           <div>
             <h3 class="footer-heading">Curriculum</h3>
             <ul class="footer-links">
-              <li><a href="#chem" aria-label="Chemistry Curriculum Modules">Chemistry (23 Modules)</a></li>
-              <li><a href="#bio" aria-label="Biology Curriculum Modules">Biology (27 Modules)</a></li>
-              <li><a href="#phys" aria-label="Physics Curriculum Modules">Physics (24 Modules)</a></li>
-              <li><a href="#labs" aria-label="Virtual Science Laboratories Hub">46 Virtual Lab Benches</a></li>
+              <li><a href="#chem" aria-label="Chemistry Curriculum Modules">Chemistry (${getCurriculumMetrics("chem").modules} Modules)</a></li>
+              <li><a href="#bio" aria-label="Biology Curriculum Modules">Biology (${getCurriculumMetrics("bio").modules} Modules)</a></li>
+              <li><a href="#phys" aria-label="Physics Curriculum Modules">Physics (${getCurriculumMetrics("phys").modules} Modules)</a></li>
+              <li><a href="#labs" aria-label="Virtual Science Laboratories Hub">${VIRTUAL_LABS_REGISTRY.length} Virtual Lab Benches</a></li>
               <li><a href="#quiz" aria-label="Automated Assessment Generator">Assessment Generator</a></li>
             </ul>
           </div>
@@ -1743,7 +1751,7 @@ function renderHomePortal(container) {
           </h1>
 
           <p style="font-size: 1.05rem; line-height: 1.65; color: #94a3b8; margin: 0 0 28px; max-width: 720px;">
-            Welcome to the official digital STEM laboratory suite. Engage in 46 high-fidelity 60 FPS interactive laboratory workbenches, explore rigorous Inspire Chemistry, Biology, and Physics curricula, and review certified OSHA safety protocols.
+            Welcome to the official digital STEM laboratory suite. Explore ${VIRTUAL_LABS_REGISTRY.length} interactive laboratory workbenches, follow the Inspire Chemistry, Biology, and Physics curricula, and review lab safety guidance and references.
           </p>
 
           <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 32px;">
@@ -1764,16 +1772,16 @@ function renderHomePortal(container) {
           <!-- Hero Metrics -->
           <div style="display: flex; gap: 20px; flex-wrap: wrap;">
             <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 18px;">
-              <div style="font-size: 1.4rem; font-weight: 800; color: #38bdf8;">74</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: #38bdf8;">${getCurriculumMetrics().modules}</div>
               <div style="font-size: 0.76rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Inspire Modules</div>
             </div>
             <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 18px;">
-              <div style="font-size: 1.4rem; font-weight: 800; color: #34d399;">46</div>
+              <div style="font-size: 1.4rem; font-weight: 800; color: #34d399;">${VIRTUAL_LABS_REGISTRY.length}</div>
               <div style="font-size: 0.76rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Virtual Workbenches</div>
             </div>
             <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 18px;">
               <div style="font-size: 1.4rem; font-weight: 800; color: #a78bfa;">ANSI Z87.1</div>
-              <div style="font-size: 0.76rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Safety Standard</div>
+              <div style="font-size: 0.76rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Safety Reference</div>
             </div>
             <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 18px;">
               <div style="font-size: 1.4rem; font-weight: 800; color: #f59e0b;">60 FPS</div>
@@ -1791,7 +1799,7 @@ function renderHomePortal(container) {
             <h2 id="home-disciplines-title" style="font-size: 1.6rem; font-weight: 800; color: #ffffff; margin: 4px 0 0;">Scientific Disciplines</h2>
           </div>
           <div style="font-size: 0.88rem; color: #94a3b8;">
-            Select a branch to explore NGSS-aligned units, interactive simulations, and chapter quizzes.
+            Select a subject to explore curriculum units, interactive simulations, and chapter quizzes.
           </div>
         </div>
 
@@ -1805,7 +1813,7 @@ function renderHomePortal(container) {
                   ${icons.chemistry}
                 </div>
                 <span style="font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3);">
-                  23 Modules
+                  ${getCurriculumMetrics("chem").modules} Modules
                 </span>
               </div>
               <h3 style="font-size: 1.3rem; font-weight: 800; color: #ffffff; margin: 0 0 8px;">Inspire Chemistry</h3>
@@ -1826,7 +1834,7 @@ function renderHomePortal(container) {
                   ${icons.biology}
                 </div>
                 <span style="font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">
-                  27 Modules
+                  ${getCurriculumMetrics("bio").modules} Modules
                 </span>
               </div>
               <h3 style="font-size: 1.3rem; font-weight: 800; color: #ffffff; margin: 0 0 8px;">Inspire Biology</h3>
@@ -1847,7 +1855,7 @@ function renderHomePortal(container) {
                   ${icons.physics}
                 </div>
                 <span style="font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3);">
-                  24 Modules
+                  ${getCurriculumMetrics("phys").modules} Modules
                 </span>
               </div>
               <h3 style="font-size: 1.3rem; font-weight: 800; color: #ffffff; margin: 0 0 8px;">Inspire Physics</h3>
@@ -1869,7 +1877,7 @@ function renderHomePortal(container) {
           
           <div style="flex: 1; min-width: 300px;">
             <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 6px; padding: 3px 10px; font-size: 0.75rem; font-weight: 800; color: #34d399; margin-bottom: 12px; text-transform: uppercase;">
-              Certified Standard OSHA 29 CFR 1910.1450 &bull; ANSI Z87.1
+              Safety references: OSHA 29 CFR 1910.1450 &bull; ANSI Z87.1
             </div>
             <h2 id="home-safety-banner-title" style="font-size: 1.5rem; font-weight: 800; color: #ffffff; margin: 0 0 8px;">
               Laboratory Safety &amp; Biosafety Module
@@ -1938,11 +1946,11 @@ function renderHomePortal(container) {
       <section class="home-experiments-section" aria-labelledby="home-exp-title">
         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
           <div>
-            <div style="font-size: 0.8rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em;">Interactive Catalog</div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em;">Selected Workbenches</div>
             <h2 id="home-exp-title" style="font-size: 1.6rem; font-weight: 800; color: #ffffff; margin: 4px 0 0;">Experiment Explorer &amp; Equipment Search</h2>
           </div>
           <div style="font-size: 0.88rem; color: #94a3b8;">
-            Filter by apparatus equipment, difficulty level, or search directly for specific laboratory protocols.
+            Browse selected workbenches by equipment or difficulty, or <a href="#labs">open the full virtual lab catalog</a>.
           </div>
         </div>
 
@@ -1970,122 +1978,6 @@ function getSubjectPlaceholderSvg(code) {
   if (code === "BIO") return "assets/placeholder-dna.svg";
   if (code === "PHYS") return "assets/placeholder-atom.svg";
   return "assets/placeholder-flask.svg";
-}
-
-// Master Registry of Virtual Laboratories (Classified by Chemistry, Physics, Biology)
-// Adding new labs here or via registerVirtualLab() automatically categorizes and sorts them alphabetically (A-Z).
-export const VIRTUAL_LABS_REGISTRY = [
-  // Chemistry Laboratories (16)
-  { id: "titration", subject: "chem", title: "Acid-Base Titration", icon: icons.titration, ariaLabel: "Acid-Base Titration Virtual Lab", href: "#labs/titration" },
-  { id: "beerlambert", subject: "chem", title: "Beer-Lambert Law", icon: icons.beerLambert, ariaLabel: "Spectrophotometry and Beer-Lambert Law Lab", href: "#labs/beerlambert" },
-  { id: "calorimetry", subject: "chem", title: "Calorimetry & ΔH", icon: icons.calorimetry, ariaLabel: "Calorimetry and Thermochemistry Virtual Lab", href: "#labs/calorimetry" },
-  { id: "kinetics", subject: "chem", title: "Chemical Kinetics & Rates", icon: icons.reactionKinetics, ariaLabel: "Chemical Kinetics and Reaction Rates Lab", href: "#labs/kinetics" },
-  { id: "chromatography", subject: "chem", title: "Chromatography & Rf Separation", icon: icons.chromatography || icons.titration, ariaLabel: "Thin-Layer, Column and HPLC Chromatography Lab", href: "#labs/chromatography" },
-  { id: "colligative", subject: "chem", title: "Colligative Properties", icon: icons.colligative, ariaLabel: "Colligative Properties and Freezing Point Lab", href: "#labs/colligative" },
-  { id: "electrochem", subject: "chem", title: "Electrochemistry & Voltaic", icon: icons.electrochem, ariaLabel: "Electrochemistry and Voltaic Cells Lab", href: "#labs/electrochem" },
-  { id: "equilibrium", subject: "chem", title: "Equilibrium & Le Chatelier", icon: icons.equilibrium, ariaLabel: "Chemical Equilibrium and Le Chatelier Lab", href: "#labs/equilibrium" },
-  { id: "flametest", subject: "chem", title: "Flame Test & Spectroscopy", icon: icons.flameTest, ariaLabel: "Flame Test and Atomic Emission Spectroscopy Lab", href: "#labs/flametest" },
-  { id: "gaslaws", subject: "chem", title: "Gas Laws & Kinetic Theory", icon: icons.gasLaws, ariaLabel: "Gas Laws and Kinetic Theory Lab", href: "#labs/gaslaws" },
-  { id: "ptable", subject: "chem", title: "Interactive Periodic Table", icon: icons.periodicTable, ariaLabel: "Interactive Periodic Table Lab", href: "#labs/ptable" },
-  { id: "activityseries", subject: "chem", title: "Metal Activity Series", icon: icons.activitySeries, ariaLabel: "Metal Activity Series and Single Displacement Lab", href: "#labs/activityseries" },
-  { id: "decay", subject: "chem", title: "Nuclear Decay & Kinetics", icon: icons.nuclearDecay, ariaLabel: "Radioactive Decay and Nuclear Kinetics Lab", href: "#labs/decay" },
-  { id: "organic", subject: "chem", title: "Organic Mechanisms", icon: icons.organicReactions, ariaLabel: "Organic Reaction Mechanisms Lab", href: "#labs/organic" },
-  { id: "precipitation", subject: "chem", title: "Precipitation & Solubility", icon: icons.precipitation, ariaLabel: "Precipitation and Solubility Rules Lab", href: "#labs/precipitation" },
-  { id: "vsepr", subject: "chem", title: "VSEPR 3D Modeler", icon: icons.vsepr, ariaLabel: "VSEPR 3D Modeler Lab", href: "#labs/vsepr" },
-
-  // Physics Laboratories (18)
-  { id: "arduino", subject: "phys", title: "Arduino & Microcontrollers", icon: icons.arduino || icons.circuit, ariaLabel: "Arduino Uno and Microcontroller Circuits Lab", href: "#labs/arduino" },
-  { id: "electrostatics", subject: "phys", title: "Coulomb & Electric Fields", icon: icons.electrostatics, ariaLabel: "Coulomb's Law and Electrostatic Field Mapping Lab", href: "#labs/electrostatics" },
-  { id: "circuits", subject: "phys", title: "DC Circuits & Ohm's Law", icon: icons.circuit, ariaLabel: "DC Circuits and Ohm's Law Lab", href: "#labs/circuits" },
-  { id: "induction", subject: "phys", title: "Electromagnetic Induction & Faraday", icon: icons.induction, ariaLabel: "Electromagnetic Induction and Faraday Lab", href: "#labs/induction" },
-  { id: "engine-piston", subject: "phys", title: "Engine Piston & Otto Cycle", icon: icons.enginePiston, ariaLabel: "Four-Stroke Engine Piston and Otto Cycle Lab", href: "#labs/engine-piston" },
-  { id: "fluids", subject: "phys", title: "Fluid Dynamics & Buoyancy", icon: icons.fluidsBuoyancy, ariaLabel: "Fluid Dynamics and Buoyancy Lab", href: "#labs/fluids" },
-  { id: "optics", subject: "phys", title: "Geometric Optics Ray Tracing", icon: icons.optics, ariaLabel: "Geometric Optics Ray Tracing Lab", href: "#labs/optics" },
-  { id: "harmonic", subject: "phys", title: "Harmonic Motion & Hooke", icon: icons.harmonic, ariaLabel: "Harmonic Motion and Hooke's Law Lab", href: "#labs/harmonic" },
-  { id: "projectile", subject: "phys", title: "Kinematics & Projectiles", icon: icons.projectile, ariaLabel: "Kinematics and Projectiles Virtual Lab", href: "#labs/projectile" },
-  { id: "collisions", subject: "phys", title: "Linear Momentum & Collisions", icon: icons.collisions, ariaLabel: "Linear Momentum and Collisions Virtual Lab", href: "#labs/collisions" },
-  { id: "magnetism", subject: "phys", title: "Magnetic Force & e/m", icon: icons.magnetism, ariaLabel: "Magnetic Force and Lorentz e/m Lab", href: "#labs/magnetism" },
-  { id: "manual-gearbox", subject: "phys", title: "Manual Gearbox Transmission", icon: icons.manualGearbox, ariaLabel: "Manual Gearbox and Transmission Mechanics Lab", href: "#labs/manual-gearbox" },
-  { id: "orbital", subject: "phys", title: "Orbital Mechanics & Kepler", icon: icons.orbital, ariaLabel: "Keplerian Orbital Mechanics and Gravitation Lab", href: "#labs/orbital" },
-  { id: "photoelectric", subject: "phys", title: "Photoelectric Effect", icon: icons.photoelectric, ariaLabel: "Photoelectric Effect and Quantum Physics Lab", href: "#labs/photoelectric" },
-  { id: "rotational", subject: "phys", title: "Rotational Dynamics", icon: icons.rotationalDynamics, ariaLabel: "Rotational Dynamics and Moment of Inertia Lab", href: "#labs/rotational" },
-  { id: "resonance", subject: "phys", title: "Sound Resonance Tube", icon: icons.soundResonance, ariaLabel: "Acoustic Resonance Tube and Speed of Sound Lab", href: "#labs/resonance" },
-  { id: "conduction", subject: "phys", title: "Thermal Conduction", icon: icons.thermalConduction, ariaLabel: "Thermal Conduction and Fourier Law Lab", href: "#labs/conduction" },
-  { id: "waves", subject: "phys", title: "Wave Interference & Slits", icon: icons.waveInterference, ariaLabel: "Wave Interference and Slits Lab", href: "#labs/waves" },
-
-  // Biology Laboratories (16) - Suite Navigation href="#labs/anatomy"
-  { id: "anatomy", subject: "bio", title: "4K Human Anatomy Atlas", icon: "🏛️", ariaLabel: "4K Human Anatomy Atlas and Histology Lab", href: "#labs/anatomy" },
-  { id: "actionpotential", subject: "bio", title: "Action Potential Patch Clamp", icon: icons.actionPotential, ariaLabel: "Neurobiology and Action Potential Patch Clamp Lab", href: "#labs/actionpotential" },
-  { id: "mitosis", subject: "bio", title: "Cell Cycle & Mitosis", icon: icons.mitosis, ariaLabel: "Cell Cycle and Mitosis Cytogenetics Lab", href: "#labs/mitosis" },
-  { id: "osmosis", subject: "bio", title: "Cell Membrane & Osmosis", icon: icons.osmosis, ariaLabel: "Cell Membrane and Osmosis Virtual Lab", href: "#labs/osmosis" },
-  { id: "respiration", subject: "bio", title: "Cellular Respiration", icon: icons.respiration, ariaLabel: "Cellular Respiration and Respirometer Lab", href: "#labs/respiration" },
-  { id: "dnaprotein", subject: "bio", title: "DNA & Protein Synthesis", icon: icons.dna, ariaLabel: "DNA and Protein Synthesis Lab", href: "#labs/dnaprotein" },
-  { id: "elisa", subject: "bio", title: "ELISA Immunoassay", icon: icons.elisa, ariaLabel: "ELISA Antigen-Antibody Immunoassay Lab", href: "#labs/elisa" },
-  { id: "enzymes", subject: "bio", title: "Enzyme Kinetics", icon: icons.enzymes, ariaLabel: "Enzyme Kinetics and Catalysis Lab", href: "#labs/enzymes" },
-  { id: "electrophoresis", subject: "bio", title: "Gel Electrophoresis", icon: icons.gelElectrophoresis, ariaLabel: "Agarose Gel Electrophoresis Lab", href: "#labs/electrophoresis" },
-  { id: "antibiotic", subject: "bio", title: "Kirby-Bauer Antibiotic", icon: icons.antibiotic, ariaLabel: "Kirby-Bauer Antibiotic Resistance Lab", href: "#labs/antibiotic" },
-  { id: "pcrcrispr", subject: "bio", title: "PCR & CRISPR Gene Editing", icon: icons.pcrCrispr || icons.dna, ariaLabel: "PCR Thermal Cycler and CRISPR-Cas9 Gene Editing Lab", href: "#labs/pcrcrispr" },
-  { id: "photosynthesis", subject: "bio", title: "Photosynthesis & Bioenergetics", icon: icons.photosynthesis, ariaLabel: "Photosynthesis and Bioenergetics Lab", href: "#labs/photosynthesis" },
-  { id: "transpiration", subject: "bio", title: "Plant Transpiration & Stomata", icon: icons.transpiration, ariaLabel: "Plant Transpiration Potometer and Stomata Lab", href: "#labs/transpiration" },
-  { id: "ecology", subject: "bio", title: "Population Ecology", icon: icons.populationEcology, ariaLabel: "Population Ecology and Lotka-Volterra Lab", href: "#labs/ecology" },
-  { id: "punnett", subject: "bio", title: "Punnett Genetics Cross", icon: icons.punnett, ariaLabel: "Punnett Genetics Cross Lab", href: "#labs/punnett" },
-  { id: "microscope", subject: "bio", title: "Ultra-HD Microscope", icon: icons.microscope, ariaLabel: "Ultra-HD Microscope Virtual Lab", href: "#labs/microscope" }
-];
-
-export const LAB_SUBJECT_CONFIG = {
-  chem: {
-    id: "chem",
-    label: "Chemistry",
-    shortCode: "CHE",
-    icon: "🧪",
-    color: "#06b6d4",
-    description: "Titration, Chromatography, Equilibrium, Gas Laws, Thermodynamics, VSEPR & Kinetics"
-  },
-  phys: {
-    id: "phys",
-    label: "Physics",
-    shortCode: "PHY",
-    icon: "⚛️",
-    color: "#6366f1",
-    description: "Kinematics, DC Circuits, Arduino, Wave Optics, Harmonic Motion & Quantum Phenomena"
-  },
-  bio: {
-    id: "bio",
-    label: "Biology",
-    shortCode: "BIO",
-    icon: "🧬",
-    color: "#10b981",
-    description: "4K Human Anatomy Atlas, PCR & CRISPR, Microscopy, Genetics, Enzymes & Bioenergetics"
-  }
-};
-
-export function registerVirtualLab(labDef) {
-  if (!labDef || !labDef.id) return;
-  const idx = VIRTUAL_LABS_REGISTRY.findIndex(l => l.id === labDef.id);
-  const entry = {
-    href: `#labs/${labDef.id}`,
-    ariaLabel: labDef.ariaLabel || `${labDef.title} Virtual Lab`,
-    ...labDef
-  };
-  if (idx >= 0) {
-    VIRTUAL_LABS_REGISTRY[idx] = { ...VIRTUAL_LABS_REGISTRY[idx], ...entry };
-  } else {
-    VIRTUAL_LABS_REGISTRY.push(entry);
-  }
-}
-
-export function getClassifiedVirtualLabs() {
-  const subjects = ["chem", "phys", "bio"];
-  const result = {};
-
-  subjects.forEach(sub => {
-    const list = VIRTUAL_LABS_REGISTRY.filter(lab => (lab.subject || "phys").toLowerCase().startsWith(sub));
-    // Sort strictly alphabetically by title (A to Z) using localeCompare
-    list.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "base" }));
-    result[sub] = list;
-  });
-
-  return result;
 }
 
 export function normalizeLabId(rawId) {
@@ -2314,7 +2206,7 @@ function renderSubjectView(container, curData, themeColor) {
     lastMod = curData.modules[0];
   }
 
-  const percentExplored = curData.totalModules ? Math.min(100, Math.round((subjStats.modulesCount / curData.totalModules) * 100)) : 0;
+  const percentExplored = curData.modules.length ? Math.min(100, Math.round((subjStats.modulesCount / curData.modules.length) * 100)) : 0;
 
   container.innerHTML = `
     <!-- Subject Hero Banner -->
@@ -2332,7 +2224,7 @@ function renderSubjectView(container, curData, themeColor) {
 
       <div class="hero-metrics">
         <div class="metric-pill">
-          <div class="metric-num" style="color: ${themeColor};">${curData.totalModules}</div>
+          <div class="metric-num" style="color: ${themeColor};">${curData.modules.length}</div>
           <div class="metric-label">Curriculum<br>Chapters</div>
         </div>
         <div class="metric-pill">
@@ -2345,7 +2237,7 @@ function renderSubjectView(container, curData, themeColor) {
         </div>
         <div class="metric-pill">
           <div class="metric-num" style="color: #f59e0b;">CER</div>
-          <div class="metric-label">NGSS Inquiry<br>Aligned</div>
+          <div class="metric-label">Claim, Evidence<br>&amp; Reasoning</div>
         </div>
       </div>
 
@@ -2391,7 +2283,7 @@ function renderSubjectView(container, curData, themeColor) {
             <span class="continue-learning-target">${lastMod.code}: ${lastMod.title}</span>
             ${subjStats.modulesCount > 0 ? `
               <div class="continue-learning-progress-row" style="display: flex; align-items: center; gap: 8px; margin-top: 5px;">
-                <div class="continue-progress-track" title="${subjStats.modulesCount} of ${curData.totalModules} chapters explored (${percentExplored}%)" style="width: 130px; height: 5px; background: rgba(255,255,255,0.12); border-radius: 9999px; overflow: hidden;">
+                <div class="continue-progress-track" title="${subjStats.modulesCount} of ${curData.modules.length} chapters explored (${percentExplored}%)" style="width: 130px; height: 5px; background: rgba(255,255,255,0.12); border-radius: 9999px; overflow: hidden;">
                   <div class="continue-progress-fill" style="width: ${percentExplored}%; height: 100%; background: ${themeColor}; border-radius: 9999px;"></div>
                 </div>
                 <span style="font-size: 0.74rem; color: var(--text-dim); font-weight: 600;">${percentExplored}% explored</span>
@@ -3119,7 +3011,7 @@ function renderVirtualLabsHub(container) {
       <div class="hero-banner labs-suite-hero">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
           <div class="hero-badge labs-suite-badge">
-            Interactive Simulation Workbenches (48 Labs)
+            Interactive Simulation Workbenches (${VIRTUAL_LABS_REGISTRY.length} Labs)
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <button class="btn btn-secondary" id="btn-lms-share-active-lab" title="Assign this laboratory workbench to Google Classroom, Classera, Canvas, or Teams" aria-label="Assign this laboratory workbench to LMS" style="padding: 6px 14px; font-size: 0.85rem; font-weight: 700; gap: 6px; border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">

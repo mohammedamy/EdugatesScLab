@@ -514,6 +514,7 @@ function updateHudUI() {
     document.webkitFullscreenElement
   );
   const shouldShow = hudAllowed || isDeviated || isFullscreen;
+  hudElement.classList?.toggle?.("is-available", shouldShow);
 
   if (!shouldShow) {
     hudElement.style.display = "none";

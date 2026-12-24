@@ -1,5 +1,5 @@
 // Edugates-ClipSAT Science Labs - Teacher Lesson Plan Generator & 2-Page A4 PDF Engine
-// Produces rigorous, standards-aligned (NGSS 3D Learning), fully equipped 2-Page A4 instructional dossiers
+// Produces inquiry-based 2-Page A4 instructional dossiers
 // formatted with publication-grade typography, mathematical KaTeX formulas, 5E inquiry cycle, and teacher answer keys.
 
 import { chemistryCurriculum } from "../data/chemistry-curriculum.js";
@@ -352,10 +352,10 @@ export function renderLessonPlanA4Html(plan, customMeta = {}) {
           <div class="lp-ribbon-item"><strong>Period / Room:</strong> <span class="lp-editable-field">${p.meta.roomPeriod}</span></div>
         </div>
 
-        <!-- NGSS 3D Standards Alignment Box -->
+        <!-- Suggested NGSS references for teacher review -->
         <div class="lp-card lp-standards-card" style="border-left-color: ${accentColor};">
           <div class="lp-card-header">
-            <span class="lp-card-tag" style="background: ${accentColor}; color: #ffffff;">Next Generation Science Standards (NGSS)</span>
+            <span class="lp-card-tag" style="background: ${accentColor}; color: #ffffff;">Suggested NGSS Reference</span>
             <span class="lp-standard-pe-code">${p.standards.pe}</span>
           </div>
           <p class="lp-pe-desc"><strong>Performance Expectation:</strong> ${p.standards.title}</p>
@@ -432,7 +432,7 @@ export function renderLessonPlanA4Html(plan, customMeta = {}) {
             <div class="lp-safety-warning-box">
               <div class="lp-safety-header">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.5"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span>OSHA / NSTA Laboratory Safety Compliance</span>
+                <span>Lab Safety Reminders</span>
               </div>
               <p class="lp-safety-text">${formatMathText(p.safety)}</p>
             </div>
@@ -662,7 +662,7 @@ export function openLessonPlanModal(subjectCode, moduleId, lessonId) {
       url: planRoute,
       title: `${planData.meta.subject} ${planData.meta.moduleCode}: Lesson ${planData.meta.lessonId} Instructional Plan`,
       subject: planData.meta.subject,
-      description: `Standards-aligned (NGSS 3D Learning) 2-Page Instructional Dossier with 5E Inquiry Cycle, Formative Checkpoints, and Rubric.`
+      description: `2-Page Instructional Plan with suggested NGSS references with 5E Inquiry Cycle, Formative Checkpoints, and Rubric.`
     });
   });
 

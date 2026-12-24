@@ -6,14 +6,9 @@ An enterprise-grade, world-class virtual science laboratory and interactive STEM
 
 ## 📊 Platform Architecture & Curriculum Metrics
 
-| Curriculum Domain | Modules / Chapters | Interactive Lessons | Question Bank Items | Dedicated Virtual Labs |
-| :--- | :---: | :---: | :---: | :---: |
-| 🧪 **Inspire Chemistry** | 23 | 89 | 2,670 | 16 Workbenches |
-| 🧬 **Inspire Biology** | 27 | 81 | 2,430 | 16 Workbenches |
-| ⚡ **Inspire Physics** | 24 | 72 | 2,160 | 18 Workbenches |
-| **Total Platform Scope** | **74 Chapters** | **242 Lessons** | **7,260 Questions (+ 250 Checkpoints)** | **50 Virtual Labs** |
+For current totals, see the [curriculum portal](https://edugates.stream/) and [full workbench catalog](https://edugates.stream/#labs). The app derives counts from the curriculum data and workbench registry. The homepage Experiment Explorer is a selection, not the full catalog.
 
-- **Zero-Drop Standard**: 100% curriculum coverage across all 74 NGSS and AP-aligned chapters.
+- **Curriculum**: Inspire Chemistry, Biology, and Physics chapters, with suggested NGSS references in teacher lesson plans.
 - **Formulas & Theory**: Every lesson features college-level physical mechanics, SI parameters, KaTeX math formulations, particulate mechanisms, and real-world STEM applications.
 - **Scientific Models**: 20 flagship vector SVG diagrams (DNA replication forks, Photoelectric effect, Le Chatelier shifts, Rutherford gold foil, Thylakoid Z-scheme, and more).
 
@@ -35,14 +30,14 @@ Bridges conceptual theory with quantitative problem-solving through guided pract
   - **⚡ Interactive Step-by-Step Solver**: Guided calculation engine that breaks problems into sequential intermediate checkpoints (e.g. Molar Mass $\rightarrow$ Chemical Moles $\rightarrow$ Molarity).
 - **Mathematical Tolerance & Format Parsing**: Supports numbers with SI tolerance ($\pm 2-3\%$), scientific notation (e.g. `6.00e-11` or `6.00 * 10^-11`), percentages (e.g. `1.64%`), and physical unit labels.
 - **Pedagogical Scaffolding**: On-demand formula hints ("💡 Hint"), fallback reveals ("Reveal Step"), instant feedback banners, and audio chime celebrations (`SoundFX.playChime()`) upon mastery.
-- **Universal Synthesis Engine**: Automatically derives solver steps for all 74 modules while offering bespoke step sequences for flagship benchmark topics.
+- **Universal Synthesis Engine**: Automatically derives solver steps for the curriculum modules while offering bespoke step sequences for flagship benchmark topics.
 
 ### 3. 📡 Offline Diagnostics & Storage Quota Panel
 Guarantees uninterrupted classroom delivery in school networks with intermittent or zero internet connectivity:
 - **Live Connection Monitor**: Real-time online/offline detection with latency ping measurement.
 - **Storage Quota Inspection**: Uses `navigator.storage.estimate()` to report active cache footprint (MB used, GB quota, percentage meter).
 - **Persistent Storage Locking**: Calls `navigator.storage.persist()` to protect laboratory simulations and question banks from automated browser disk eviction.
-- **One-Click Field Trip Precaching**: Pre-caches all 50 virtual lab engines, curriculum theory databases, and media assets into CacheStorage (`amscilab-pwa-v126`).
+- **One-Click Field Trip Precaching**: Caches lab engines, curriculum files, and media assets for offline use.
 - **Offline Health Check**: Verifies 16 essential subsystems (HTML shell, CSS, engines, data, labs) with visual status indicators.
 - **Quick Access**: Open via Pen Toolbar button (`#sb-tool-offline`) or universal keyboard shortcut **`O`**.
 
@@ -61,9 +56,9 @@ Floating, draggable, and bottom-dockable teacher presentation suite:
 
 ---
 
-## 🔬 50 Virtual Laboratory Simulation Catalog
+## 🔬 Virtual Laboratory Simulation Examples
 
-### 🧪 Chemistry Laboratory Workbenches (16 Workbenches)
+### 🧪 Chemistry Laboratory Workbenches
 1. **Acid-Base Titration & pH Curve Analyzer** (`#labs/titration`): Real-time burette titrant drop simulation, strong/weak acid-base equilibria, Henderson-Hasselbalch buffer calculations, indicator color transitions, and automated derivative inflection titration curves.
 2. **Precision Periodic Table & Quantum Orbitals** (`#labs/ptable`): All 118 IUPAC elements with standard weights, electron configurations, Bohr models, real-world photographs, and periodic trends (electronegativity, ionization energy, atomic radius).
 3. **Ideal Gas Laws & Kinetic Molecular Theory** (`#labs/gaslaws`): Boyle's, Charles's, Gay-Lussac's, and Avogadro's laws with particle collision velocity histograms and piston pressure-volume dynamics.
@@ -81,7 +76,7 @@ Floating, draggable, and bottom-dockable teacher presentation suite:
 15. **Metal Reactivity & Activity Series** (`#labs/activityseries`): Single replacement redox reactions across standard activity series ($\text{Li} \rightarrow \text{Au}$), standard reduction potentials ($E^\circ$), micro-bubble hydrogen gas evolution, and galvanic surface plating.
 16. **Thin-Layer & Column Chromatography Analyzer** (`#labs/chromatography`): Mobile and stationary phase polarity interactions, Rf retention factor metrology, capillary solvent front migration, UV fluorescence dye visualization, and preparative silica column fractionation.
 
-### 🧬 Biology Laboratory Workbenches (16 Workbenches)
+### 🧬 Biology Laboratory Workbenches
 1. **4K Ultra-HD Human Anatomy & Histology Atlas** (`#labs/anatomy`): 13 dedicated 8K medical plates, dual male/female 6-strata dissection engine, real physiological 60 FPS cardiac cycle biomechanics with continuous nodal myocardial mesh and S1/S2 acoustic triggers, Nephron countercurrent multiplier, and interactive pin challenge.
 2. **Virtual Compound Microscope & Micrograph Suite** (`#labs/microscope`): 40x, 100x, 400x, and 1000x oil-immersion lenses, fine/coarse focus knobs, slide stage translation, and cellular specimen library (onion epidermis, human blood smear, paramecium, chloroplasts).
 3. **DNA Transcription & Protein Translation** (`#labs/dnaprotein`): Double-helix unzipping, RNA Polymerase transcription, mRNA ribosome translation, tRNA anticodon binding, and genetic code codon chart mapping.
@@ -99,7 +94,7 @@ Floating, draggable, and bottom-dockable teacher presentation suite:
 15. **Plant Transpiration & Potometer Dynamics** (`#labs/transpiration`): Ganong bubble potometer, xylem water potential gradients ($\Delta \Psi$), environmental stress factors (humidity, wind speed, light intensity, temperature), stomatal guard cell aperture regulation, and volume uptake rate quantification ($mL/hr$).
 16. **PCR Thermocycling & CRISPR-Cas9 Gene Editing** (`#labs/pcrcrispr`): Denaturation, annealing, and extension thermocycler kinetics, $2^n$ exponential amplicon replication, sgRNA protospacer adjacent motif (PAM, 5'-NGG-3') target binding, Cas9 endonuclease double-strand break (DSB), and non-homologous end joining (NHEJ) vs HDR repair pathways.
 
-### ⚡ Physics Laboratory Workbenches (18 Workbenches)
+### ⚡ Physics Laboratory Workbenches
 1. **Kinematics & 2D Projectile Motion** (`#labs/projectile`): Launch angle, initial velocity, air drag coefficient, gravitational acceleration ($g$), trajectory tracing, and range/apogee calculators.
 2. **DC Circuits & Kirchhoff's Metrology** (`#labs/circuits`): Interactive breadboard workbench with batteries, resistors, lamps, switches, ammeters, voltmeters, and Ohm's / Kirchhoff's circuit law calculators.
 3. **Geometric Optics, Snell's Law & Thin Lenses** (`#labs/optics`): Convex/concave lenses and mirrors, ray-tracing vectors, refraction indices ($n_1 \sin\theta_1 = n_2 \sin\theta_2$), focal lengths, and virtual/real image formation.
@@ -170,9 +165,9 @@ for f in tests/*.js tests/*.mjs; do node "$f"; done
 ```
 
 ### Test Suite Coverage:
-1. `tests/verify-curriculum.js`: Validates 74 chapters, 242 lessons, 50 virtual labs, and interactive spec mappings.
+1. `tests/verify-curriculum.js`: Checks curriculum totals, virtual lab routes, and interactive spec mappings.
 2. `tests/test-quiz-zero-duplicates.js`: Validates 7,260 questions across all lessons with 0 duplicate prompts or choices.
-3. `tests/test-all-46-virtual-labs-lifecycle.js`: Tests instantiation, rendering cycles, and cleanup teardown of all 50 virtual lab workbenches.
+3. `tests/test-all-46-virtual-labs-lifecycle.js`: Tests instantiation, rendering cycles, and cleanup teardown of the virtual lab workbenches.
 4. `tests/test-worked-example-and-offline-diagnostics.js`: Tests step-by-step solver numerical tolerances, parsing engine, storage quota, and offline diagnostics.
 5. `tests/test-maxhub-optimizations.js`: Validates Smartboard Turbo profile, 30 FPS pacing, fullscreen zero-box mode, and annotation bar layering.
 6. `tests/test-periodic-table.js`: Audits all 118 elements, atomic weights, electron configurations, and media links.
@@ -321,8 +316,8 @@ The portal adheres to the official **Edugates International School** design syst
 
 ## 📜 Standards & Compliance
 
-- **Curriculum Alignment**: Next Generation Science Standards (NGSS), AP Chemistry, AP Biology, and AP Physics 1 & 2 frameworks.
-- **Safety Standards**: OSHA Laboratory Standard (29 CFR 1910.1450), ANSI Z87.1 eye protection, and GHS classification.
+- **Curriculum References**: Some lesson plans include suggested NGSS references for teachers to review. No formal standards alignment is claimed.
+- **Safety References**: The site references the OSHA Laboratory Standard (29 CFR 1910.1450), ANSI Z87.1 eye protection, and GHS classification for teaching. This is not a compliance or certification claim.
 - **Accessibility**: WCAG 2.1 AA High-Contrast Day and Dark Themes with full keyboard navigation and ARIA landmarks.
 - **Offline Delivery**: Progressive Web App (PWA) with Cache-First static shell and Stale-While-Revalidate assets.
 

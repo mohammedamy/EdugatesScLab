@@ -502,7 +502,7 @@ export function renderExperimentExplorer(mountElement, initialSubject = "all") {
           </div>
 
           <div id="exp-results-counter" style="font-size: 0.88rem; font-weight: 700; color: #38bdf8; white-space: nowrap;">
-            Showing ${EXPERIMENT_CATALOG.length} Experiments
+            ${EXPERIMENT_CATALOG.length} selected experiments
           </div>
         </div>
 
@@ -571,7 +571,7 @@ export function renderExperimentExplorer(mountElement, initialSubject = "all") {
     const counter = mountElement.querySelector("#exp-results-counter");
 
     if (counter) {
-      counter.innerText = `Showing ${filtered.length} of ${EXPERIMENT_CATALOG.length} Experiments`;
+      counter.innerText = `Showing ${filtered.length} of ${EXPERIMENT_CATALOG.length} selected experiments`;
     }
 
     if (grid) {

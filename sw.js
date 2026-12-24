@@ -3,16 +3,16 @@
 // Stale-While-Revalidate for external CDNs (KaTeX, Google Fonts)
 // Network-First with Cache Fallback for navigation requests
 
-const CACHE_NAME = "amscilab-pwa-v132";
+const CACHE_NAME = "amscilab-pwa-v133";
 
 const CORE_APP_SHELL = [
   "./",
   "./index.html",
   "./404.html",
   "./index.css",
-  "./index.css?v=6.9",
+  "./index.css?v=6.10",
   "./app.js",
-  "./app.js?v=6.9",
+  "./app.js?v=6.10",
   "./manifest.json",
   "./service-worker.js",
   "./sw.js",
@@ -36,6 +36,8 @@ const CORE_APP_SHELL = [
   "./utils/diagram-print-polisher.js",
   "./utils/lab-report-exporter.js",
   "./utils/touch-zoom.js",
+  "./data/lab-registry.js",
+  "./data/curriculum-metrics.js",
   "./data/chemistry-curriculum.js",
   "./data/biology-curriculum.js",
   "./data/physics-curriculum.js",
@@ -58,6 +60,8 @@ const CORE_APP_SHELL = [
   "./components/worked-example-solver.js",
   "./components/offline-diagnostics.js",
   "./components/teacher-guide-modal.js",
+  "./components/lab-safety-dashboard.js",
+  "./components/experiment-card.js",
   "./Edugates_STEM_Labs_Teacher_Guide.pdf",
   "./labs/lab-telemetry-exporter.js"
 ];

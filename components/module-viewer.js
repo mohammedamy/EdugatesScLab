@@ -711,7 +711,7 @@ export function openModuleModal(moduleData, subjectColor, initialLessonId, trigg
             </div>
           ` : ''}
 
-          <!-- NGSS Standards Alignment -->
+          <!-- Inquiry teaching practices, ideas, and concepts -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 4px;">
             <div class="modal-ngss-card">
               <div style="font-weight: 700; color: #0284c7; margin-bottom: 6px; font-size: 0.85rem; text-transform: uppercase;">
