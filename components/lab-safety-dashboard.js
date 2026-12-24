@@ -1,5 +1,5 @@
 // Edugates International School - Laboratory Safety & Biosafety Standards Dashboard
-// Compliant with OSHA Laboratory Standard (29 CFR 1910.1450), ANSI Z87.1, and GHS Classification
+// Educational references include OSHA Laboratory Standard (29 CFR 1910.1450), ANSI Z87.1, and GHS classification.
 
 import { renderMathInElement, formatMathText } from "../utils/math-renderer.js";
 
@@ -162,10 +162,10 @@ export function renderLabSafetyDashboard(container) {
       <div class="hero-banner" style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.15) 0%, rgba(15, 23, 42, 0.85) 100%); border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 16px; padding: 36px 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 12px;">
           <div class="hero-badge" style="background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; font-weight: 800; font-size: 0.8rem; padding: 4px 14px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">
-            Edugates International School • STEM Laboratory Standards
+            Edugates International School • STEM Laboratory Safety
           </div>
           <div style="display: flex; gap: 10px; align-items: center;">
-            <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">Compliance:</span>
+            <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">References:</span>
             <span class="badge" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35); color: #34d399; font-weight: 700; font-size: 0.76rem; padding: 3px 10px; border-radius: 6px;">OSHA 1910.1450</span>
             <span class="badge" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.35); color: #22d3ee; font-weight: 700; font-size: 0.76rem; padding: 3px 10px; border-radius: 6px;">ANSI Z87.1</span>
             <span class="badge" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35); color: #fbbf24; font-weight: 700; font-size: 0.76rem; padding: 3px 10px; border-radius: 6px;">GHS Standard</span>
@@ -176,7 +176,7 @@ export function renderLabSafetyDashboard(container) {
           Laboratory Safety &amp; Chemical Hygiene Dashboard
         </h1>
         <p class="hero-desc" style="font-size: 1.05rem; color: #cbd5e1; max-width: 860px; line-height: 1.6; margin: 0 0 24px;">
-          Safety is the foundational prerequisite of scientific discovery. Before conducting any physical or virtual investigation, review mandatory PPE requirements, emergency action protocols, and reagent hazard classifications.
+          Safety is the foundational prerequisite of scientific discovery. Before conducting any physical or virtual investigation, review mandatory PPE requirements, emergency action protocols, and reagent hazard classifications. These resources are for instruction. For physical labs, follow your school's procedures, instructor directions, and applicable local requirements.
         </p>
 
         <!-- 3 Primary Required Icons Spotlight -->

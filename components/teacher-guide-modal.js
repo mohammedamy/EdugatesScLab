@@ -2,6 +2,8 @@
 // Provides interactive classroom cheat sheets, 5E pedagogical flows, and direct downloads for the Teacher Guide PDF and Staff Presentation PPTX.
 
 import { SoundFX } from "../utils/audio-synth.js";
+import { getCurriculumMetrics } from "../data/curriculum-metrics.js";
+import { VIRTUAL_LABS_REGISTRY } from "../data/lab-registry.js";
 
 export function openTeacherGuideModal() {
   const existing = document.getElementById("teacher-guide-modal");
@@ -100,26 +102,26 @@ export function openTeacherGuideModal() {
               <div style="font-size: 1.4rem; margin-bottom: 6px;">⚛️</div>
               <div style="font-weight: 700; color: var(--chem-primary); font-size: 0.95rem;">Inspire Chemistry</div>
               <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
-                23 Modules • 89 Lessons. Atomic theory, stoichiometry, thermodynamics, gas laws, equilibrium, acid-base titration, and organic chemistry.
+                ${getCurriculumMetrics("chem").modules} Modules • ${getCurriculumMetrics("chem").lessons} Lessons. Atomic theory, stoichiometry, thermodynamics, gas laws, equilibrium, acid-base titration, and organic chemistry.
               </div>
             </div>
             <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 12px; padding: 14px;">
               <div style="font-size: 1.4rem; margin-bottom: 6px;">🧬</div>
               <div style="font-weight: 700; color: var(--bio-primary); font-size: 0.95rem;">Inspire Biology</div>
               <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
-                27 Modules • 81 Lessons. Cellular biology, respiration, photosynthesis, genetics, evolution, microbiology, and 3D human anatomy atlas.
+                ${getCurriculumMetrics("bio").modules} Modules • ${getCurriculumMetrics("bio").lessons} Lessons. Cellular biology, respiration, photosynthesis, genetics, evolution, microbiology, and 3D human anatomy atlas.
               </div>
             </div>
             <div style="background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 12px; padding: 14px;">
               <div style="font-size: 1.4rem; margin-bottom: 6px;">🪐</div>
               <div style="font-weight: 700; color: var(--phys-primary); font-size: 0.95rem;">Inspire Physics</div>
               <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
-                24 Modules • 72 Lessons. Newtonian mechanics, fluids, projectile motion, wave interference, ray optics, electrostatics, circuits, and Arduino.
+                ${getCurriculumMetrics("phys").modules} Modules • ${getCurriculumMetrics("phys").lessons} Lessons. Newtonian mechanics, fluids, projectile motion, wave interference, ray optics, electrostatics, circuits, and Arduino.
               </div>
             </div>
           </div>
 
-          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin: 0 0 10px;">Flagship Virtual Laboratory Engines (46 STEM Workbenches)</h3>
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin: 0 0 10px;">Virtual Laboratory Workbenches (${VIRTUAL_LABS_REGISTRY.length} total)</h3>
           <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin: 0 0 12px;">
             Every virtual lab bench in Edugates-ClipSAT is powered by continuous mathematical physics calculators rather than pre-rendered video clips. Key demonstration benches include:
           </p>
@@ -246,7 +248,7 @@ export function openTeacherGuideModal() {
               <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
                 <td style="padding: 8px 10px;"><code style="background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 4px; font-weight: bold; color: var(--chem-primary);">Ctrl / Cmd + K</code></td>
                 <td style="padding: 8px 10px; font-weight: 600; color: var(--text-main);">Instant Search</td>
-                <td style="padding: 8px 10px;">Search all 74 modules and 46 labs in real-time.</td>
+                <td style="padding: 8px 10px;">Search chapters, lessons, or concepts in the current subject.</td>
               </tr>
               <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
                 <td style="padding: 8px 10px;"><code style="background: rgba(255, 255, 255, 0.08); padding: 2px 6px; border-radius: 4px; font-weight: bold; color: var(--chem-primary);">O</code></td>
