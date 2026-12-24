@@ -17741,3 +17741,42 @@ select optgroup {
   color: #be185d !important;
 }
 
+
+/* Keep the phone-sized circuit lab's zoom tools away from the live readings. */
+@media (max-width: 480px) {
+  body:has(#active-lab-mount .circuits-layout):has(#touch-screen-zoom-controller.is-available) {
+    --circuit-zoom-rail: calc(48px + env(safe-area-inset-top, 0px));
+    padding-top: var(--circuit-zoom-rail);
+  }
+
+  body:has(#active-lab-mount .circuits-layout) #touch-screen-zoom-controller {
+    top: 0;
+    bottom: auto !important;
+    right: 0 !important;
+    left: 0;
+    box-sizing: border-box;
+    height: var(--circuit-zoom-rail, 48px);
+    padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0;
+    justify-content: center;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    transition: none;
+  }
+
+  body:has(#active-lab-mount .circuits-layout) #touch-zoom-popover {
+    position: absolute;
+    top: 100%;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - var(--circuit-zoom-rail, 48px) - 12px);
+    overflow-y: auto;
+  }
+
+  /* Park the annotation toggle in the same rail so it cannot cover the power readout. */
+  body:has(#active-lab-mount .circuits-layout) .sb-toolbar-toggle {
+    top: calc(2px + env(safe-area-inset-top, 0px));
+    bottom: auto !important;
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: auto !important;
+  }
+}
